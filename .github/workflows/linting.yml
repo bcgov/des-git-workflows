@@ -1,6 +1,12 @@
 name: Linting
 on:
   workflow_call:
+    inputs:
+      node_version:
+        description: 'Node.js version to use (defaults to 20)'
+        required: false
+        type: string
+        default: '20'
   workflow_dispatch:
 
 jobs:
@@ -12,10 +18,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js ${{ inputs.node_version }}
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: ${{ inputs.node_version }}
 
       - name: Install dependencies
         run: |

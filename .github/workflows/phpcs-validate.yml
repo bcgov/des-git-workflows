@@ -2,7 +2,12 @@ name: PHP Code Quality
 
 on:
   workflow_call:
-
+    inputs:
+      php_version:
+        description: 'php version (defaults to 7.4)'
+        required: false
+        type: string
+        default: '7.4'
 jobs:
   validate:
     permissions:
@@ -13,11 +18,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: PHP Setup
+      - name: PHP Setup ${{ inputs.php_version }}
         uses: shivammathur/setup-php@v2
         with:
           # Update the specific version of PHP to match the version used on your server.
-          php-version: "7.4"
+          php-version:  ${{ inputs.php_version }}
 
       - name: Install dependencies
         run: composer install
